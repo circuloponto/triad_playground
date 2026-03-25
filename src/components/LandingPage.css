@@ -1,0 +1,135 @@
+.landing-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+.landing-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 2rem 2rem;
+  text-align: center;
+}
+
+.landing-logo {
+  margin-bottom: 1rem;
+}
+
+.landing-logo svg {
+  width: 80px;
+  height: 80px;
+}
+
+.landing-title {
+  font-size: 3.5rem;
+  font-weight: 300;
+  letter-spacing: 0.3em;
+  margin: 0.5rem 0;
+  color: var(--color-ink);
+}
+
+.landing-subtitle {
+  font-size: 1.2rem;
+  color: var(--color-stone);
+  max-width: 500px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.landing-features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.5rem;
+  padding: 3rem 2rem;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.feature-card {
+  background: var(--color-surface);
+  border-radius: 12px;
+  padding: 1.5rem;
+  border: 1px solid var(--color-stone-lighter);
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 1px 3px rgba(38, 34, 32, 0.04);
+}
+
+.feature-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 30px rgba(38, 34, 32, 0.08);
+}
+
+.feature-icon {
+  margin-bottom: 0.75rem;
+  color: var(--color-brass);
+}
+
+.feature-card h3 {
+  font-size: 1.1rem;
+  font-weight: 500;
+  margin: 0 0 0.5rem;
+  color: var(--color-ink);
+}
+
+.feature-card p {
+  font-size: 0.9rem;
+  color: var(--color-stone);
+  margin: 0;
+  line-height: 1.5;
+}
+
+.landing-cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem;
+  flex: 1;
+}
+
+.cta-button {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 2rem;
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--color-surface);
+  background: var(--color-brass);
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+  box-shadow: 0 4px 15px rgba(184, 151, 108, 0.3);
+}
+
+.cta-button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 30px rgba(184, 151, 108, 0.35);
+  background: var(--color-brass-soft);
+}
+
+.cta-button svg {
+  width: 20px;
+  height: 20px;
+}
+
+.cta-subtext {
+  font-size: 0.85rem;
+  color: var(--color-stone);
+  margin-top: 1rem;
+}
+
+.landing-footer {
+  text-align: center;
+  padding: 2rem;
+  color: var(--color-stone);
+  font-size: 0.85rem;
+}
+
+.landing-footer p {
+  margin: 0;
+}

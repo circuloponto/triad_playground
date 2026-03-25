@@ -1,0 +1,98 @@
+.controls {
+  display: flex;
+  gap: 16px;
+  padding: 16px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-stone-light);
+  border-radius: 8px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-end;
+  box-shadow: 0 2px 4px rgba(38, 34, 32, 0.04);
+}
+
+.control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.control-group label {
+  font-weight: 600;
+  font-size: 11px;
+  color: var(--color-stone);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.control-group select {
+  padding: 4px 12px;
+  border: 1px solid var(--color-stone-light);
+  border-radius: 6px;
+  color: var(--color-ink);
+  font-size: 13px;
+  background: var(--color-surface);
+  cursor: pointer;
+  min-width: 120px;
+  height: 28px;
+  transition: all 0.2s ease;
+  font-weight: 500;
+  line-height: 1.2;
+  box-sizing: border-box;
+}
+
+.control-group select#root {
+  height: 28px;
+  color: var(--color-ink);
+  background: var(--color-surface);
+}
+
+.control-group select:hover {
+  border-color: var(--color-stone);
+  box-shadow: 0 2px 4px rgba(38, 34, 32, 0.08);
+}
+
+.control-group select:focus {
+  outline: none;
+  border-color: var(--color-brass);
+  box-shadow: 0 0 0 3px var(--color-brass-glow);
+}
+
+.control-group.navigation {
+  flex-direction: row;
+  gap: 8px;
+  align-items: flex-end;
+}
+
+.control-group.navigation button {
+  padding: 8px 16px;
+  border: 1px solid var(--color-stone-light);
+  border-radius: 6px;
+  background: var(--color-surface);
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--color-ink);
+}
+
+.control-group.navigation button:hover:not(:disabled) {
+  background: var(--color-brass);
+  color: var(--color-surface);
+  border-color: var(--color-brass);
+  transform: translateY(-2px);
+  box-shadow: 0 3px 6px rgba(184, 151, 108, 0.25);
+}
+
+.control-group.navigation button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.control-group.navigation button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  background: var(--color-stone-lighter);
+}

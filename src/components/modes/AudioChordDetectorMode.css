@@ -1,0 +1,473 @@
+/* Audio Chord Detector - Premium Palette */
+.audio-chord-detector {
+    font-family: 'Space Mono', 'Courier New', monospace;
+    background: var(--color-paper);
+    min-height: 100vh;
+    padding: 20px;
+    color: var(--color-ink);
+}
+
+.audio-chord-detector .detector-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 3px solid var(--color-brass);
+}
+
+.audio-chord-detector .detector-header h1 {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--color-ink);
+    margin: 0;
+}
+
+.audio-chord-detector .header-badge {
+    flex: 1;
+    text-align: center;
+}
+
+.audio-chord-detector .ai-badge {
+    background: var(--color-brass);
+    color: var(--color-surface);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    box-shadow: 0 2px 8px rgba(184, 151, 108, 0.3);
+}
+
+.audio-chord-detector .back-btn {
+    background: transparent;
+    border: 2px solid var(--color-brass);
+    color: var(--color-brass);
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 14px;
+    transition: all 0.2s ease;
+}
+
+.audio-chord-detector .back-btn:hover {
+    background: var(--color-brass);
+    color: var(--color-surface);
+}
+
+/* Main Content */
+.audio-chord-detector .main-content {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Control Section */
+.audio-chord-detector .control-section {
+    background: var(--color-surface);
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(38, 34, 32, 0.06);
+}
+
+/* Model Loading */
+.audio-chord-detector .model-loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    padding: 20px;
+    margin-bottom: 15px;
+    background: var(--color-brass);
+    border-radius: 12px;
+    color: var(--color-surface);
+    font-weight: 600;
+}
+
+.audio-chord-detector .loading-spinner {
+    width: 24px;
+    height: 24px;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-top-color: var(--color-surface);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.audio-chord-detector .record-controls {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    margin-bottom: 15px;
+}
+
+.audio-chord-detector .record-btn {
+    background: var(--color-brass);
+    color: var(--color-surface);
+    border: none;
+    padding: 15px 40px;
+    border-radius: 30px;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(184, 151, 108, 0.4);
+}
+
+.audio-chord-detector .record-btn:hover:not(:disabled) {
+    transform: scale(1.05);
+    box-shadow: 0 6px 20px rgba(184, 151, 108, 0.5);
+}
+
+.audio-chord-detector .record-btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.audio-chord-detector .record-btn.recording {
+    background: #d64545;
+    animation: pulse-record 1s infinite;
+    box-shadow: 0 4px 15px rgba(214, 69, 69, 0.4);
+}
+
+@keyframes pulse-record {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+}
+
+.audio-chord-detector .reanalyze-btn {
+    background: transparent;
+    border: 2px solid var(--color-stone);
+    color: var(--color-stone);
+    padding: 15px 25px;
+    border-radius: 30px;
+    font-size: 16px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.2s ease;
+}
+
+.audio-chord-detector .reanalyze-btn:hover {
+    background: var(--color-stone);
+    color: var(--color-surface);
+}
+
+/* Progress Bar */
+.audio-chord-detector .progress-bar {
+    height: 8px;
+    background: var(--color-stone-lighter);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 15px;
+}
+
+.audio-chord-detector .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--color-brass) 0%, var(--color-stone) 100%);
+    border-radius: 4px;
+    transition: width 0.1s linear;
+}
+
+.audio-chord-detector .progress-bar.analyzing .progress-fill {
+    background: linear-gradient(90deg, var(--color-brass) 0%, var(--color-brass-soft) 100%);
+}
+
+/* Status Message */
+.audio-chord-detector .status-message {
+    text-align: center;
+    font-size: 16px;
+    color: var(--color-ink-soft);
+    margin-bottom: 15px;
+    padding: 10px;
+    background: var(--color-stone-lighter);
+    border-radius: 8px;
+}
+
+/* Settings */
+.audio-chord-detector .settings-row {
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+}
+
+.audio-chord-detector .setting {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.audio-chord-detector .setting label {
+    font-size: 13px;
+    color: var(--color-stone);
+}
+
+.audio-chord-detector .setting input[type="range"] {
+    width: 150px;
+    accent-color: var(--color-brass);
+}
+
+/* Raw Notes Section (AI detected) */
+.audio-chord-detector .raw-notes-section {
+    background: var(--color-surface);
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(38, 34, 32, 0.06);
+}
+
+.audio-chord-detector .raw-notes-section h3 {
+    margin: 0 0 15px 0;
+    color: var(--color-brass);
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.audio-chord-detector .raw-notes-list {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.audio-chord-detector .raw-note-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 10px 15px;
+    background: var(--color-stone-lighter);
+    border-radius: 10px;
+    border: 2px solid var(--color-stone-light);
+}
+
+.audio-chord-detector .raw-note-item .note-name {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--color-brass);
+}
+
+.audio-chord-detector .raw-note-item .note-midi {
+    font-size: 10px;
+    color: var(--color-stone);
+}
+
+.audio-chord-detector .raw-note-item .note-confidence {
+    font-size: 11px;
+    color: var(--color-ink-soft);
+    background: var(--color-brass-glow);
+    padding: 2px 8px;
+    border-radius: 10px;
+}
+
+/* Detected Section */
+.audio-chord-detector .detected-section {
+    background: var(--color-surface);
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(38, 34, 32, 0.06);
+}
+
+.audio-chord-detector .detected-section h3 {
+    margin: 0 0 15px 0;
+    color: var(--color-brass);
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.audio-chord-detector .detected-notes {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.audio-chord-detector .note-badge {
+    background: var(--color-brass);
+    color: var(--color-surface);
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-size: 18px;
+    font-weight: 600;
+    box-shadow: 0 2px 8px rgba(184, 151, 108, 0.3);
+}
+
+/* Chord Section */
+.audio-chord-detector .chord-section {
+    background: var(--color-brass);
+    padding: 25px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(184, 151, 108, 0.4);
+}
+
+.audio-chord-detector .chord-name {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--color-surface);
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.audio-chord-detector .chord-details {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    margin-top: 10px;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 14px;
+}
+
+/* Voicing Section */
+.audio-chord-detector .voicing-section {
+    background: var(--color-surface);
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(38, 34, 32, 0.06);
+}
+
+.audio-chord-detector .voicing-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+}
+
+.audio-chord-detector .voicing-nav button {
+    background: transparent;
+    border: 2px solid var(--color-brass);
+    color: var(--color-brass);
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 14px;
+    transition: all 0.2s ease;
+}
+
+.audio-chord-detector .voicing-nav button:hover {
+    background: var(--color-brass);
+    color: var(--color-surface);
+}
+
+.audio-chord-detector .voicing-counter {
+    font-size: 16px;
+    color: var(--color-ink-soft);
+    font-weight: 600;
+}
+
+/* Fretboard Section */
+.audio-chord-detector .fretboard-section {
+    background: var(--color-surface);
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(38, 34, 32, 0.06);
+}
+
+.audio-chord-detector .fretboard-section h3 {
+    margin: 0 0 15px 0;
+    color: var(--color-brass);
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.audio-chord-detector .fretboard {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--color-stone-light);
+    border-radius: 5px;
+    background-color: var(--color-paper);
+}
+
+.audio-chord-detector .string {
+    display: flex;
+    position: relative;
+    height: 32px;
+    border-bottom: 1px solid var(--color-stone-light);
+}
+
+.audio-chord-detector .string:last-child {
+    border-bottom: none;
+}
+
+.audio-chord-detector .fret {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    border-right: 1px solid var(--color-stone-light);
+    background: var(--color-paper);
+    transition: background-color 0.2s ease;
+    min-width: 55px;
+}
+
+.audio-chord-detector .fret:first-child {
+    background: var(--color-stone-lighter);
+    border-right: 3px solid var(--color-stone);
+    min-width: 50px;
+}
+
+.audio-chord-detector .note-label {
+    font-size: 11px;
+    color: var(--color-stone);
+    font-weight: 500;
+}
+
+/* Detected note highlight */
+.audio-chord-detector .fret.detected-note {
+    background: var(--color-brass);
+}
+
+.audio-chord-detector .fret.detected-note .note-label {
+    color: var(--color-surface);
+    font-weight: 700;
+}
+
+/* Suggested voicing highlight */
+.audio-chord-detector .fret.suggested-note {
+    background: var(--color-stone);
+}
+
+.audio-chord-detector .fret.suggested-note .note-label {
+    color: var(--color-surface);
+    font-weight: 700;
+}
+
+/* Both detected and suggested */
+.audio-chord-detector .fret.detected-note.suggested-note {
+    background: linear-gradient(135deg, var(--color-brass) 0%, var(--color-brass-soft) 100%);
+}
+
+.audio-chord-detector .fret.detected-note.suggested-note .note-label {
+    color: var(--color-surface);
+    font-weight: 700;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .audio-chord-detector .settings-row {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .audio-chord-detector .fret {
+        min-width: 40px;
+    }
+
+    .audio-chord-detector .note-label {
+        font-size: 9px;
+    }
+
+    .audio-chord-detector .chord-name {
+        font-size: 2rem;
+    }
+}

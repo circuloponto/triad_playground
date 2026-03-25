@@ -1,0 +1,403 @@
+/* Scale Explorer - Premium palette */
+.scale-explorer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding: 20px;
+    min-height: 100vh;
+    background: var(--color-paper);
+}
+
+/* Header */
+.scale-explorer .app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    max-width: 1100px;
+    margin-bottom: 10px;
+}
+
+.scale-explorer .app-title {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--color-ink);
+    margin: 0;
+}
+
+.scale-explorer .back-btn {
+    background: var(--color-brass);
+    color: var(--color-surface);
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 8px rgba(184, 151, 108, 0.3);
+}
+
+.scale-explorer .back-btn:hover {
+    background: var(--color-brass-soft);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(184, 151, 108, 0.4);
+}
+
+.rotate-btn {
+    width: 32px;
+    min-width: 32px;
+    height: 32px;
+    padding: 0;
+    box-sizing: border-box;
+    border-radius: 50%;
+    border: 1px solid var(--color-stone-light);
+    background: var(--color-surface);
+    color: var(--color-ink);
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s ease;
+    flex-shrink: 0;
+    flex-grow: 0;
+}
+
+.rotate-btn:hover:not(:disabled) {
+    background: var(--color-brass-glow);
+    border-color: var(--color-brass);
+}
+
+.rotate-btn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+.no-scale {
+    color: var(--color-stone);
+    font-style: italic;
+    font-size: 14px;
+}
+
+.clear-btn {
+    background: transparent;
+    color: var(--color-brass);
+    border: 2px solid var(--color-brass);
+    padding: 6px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.clear-btn:hover {
+    background: var(--color-brass);
+    color: var(--color-surface);
+}
+
+/* Extension controls */
+.extension-controls {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: var(--color-surface);
+    padding: 12px 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(38, 34, 32, 0.06);
+}
+
+.extension-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--color-brass);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.extension-buttons {
+    display: flex;
+    gap: 6px;
+}
+
+.ext-btn {
+    background: var(--color-stone-lighter);
+    color: var(--color-ink-soft);
+    border: none;
+    padding: 8px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.ext-btn:hover {
+    background: var(--color-stone-light);
+    color: var(--color-ink);
+}
+
+.ext-btn.active {
+    background: var(--color-brass);
+    color: var(--color-surface);
+}
+
+/* Chord cycle */
+.chord-cycle {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: 1100px;
+}
+
+.chord-card {
+    padding: 12px 16px;
+    background: var(--color-surface);
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(38, 34, 32, 0.06);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: center;
+    min-width: 70px;
+    border: 2px solid transparent;
+}
+
+.chord-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 15px rgba(38, 34, 32, 0.1);
+    border-color: var(--color-brass);
+}
+
+.chord-card.selected {
+    background: var(--color-brass);
+    color: var(--color-surface);
+    border-color: var(--color-brass);
+    transform: translateY(-3px);
+    box-shadow: 0 4px 15px rgba(184, 151, 108, 0.4);
+}
+
+.chord-numeral {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--color-ink);
+    margin-bottom: 4px;
+}
+
+.chord-card.selected .chord-numeral {
+    color: var(--color-surface);
+}
+
+.chord-notes-small {
+    font-size: 11px;
+    color: var(--color-stone);
+    font-weight: 500;
+}
+
+.chord-card.selected .chord-notes-small {
+    color: rgba(255, 255, 255, 0.9);
+}
+
+/* Voicing controls */
+.scale-explorer .voicing-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    justify-content: center;
+}
+
+.scale-explorer .nav-btn {
+    background: var(--color-brass);
+    color: var(--color-surface);
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    transition: all 0.2s ease;
+}
+
+.scale-explorer .nav-btn:hover {
+    background: var(--color-brass-soft);
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(184, 151, 108, 0.4);
+}
+
+.scale-explorer .nav-btn:active {
+    transform: translateY(0);
+}
+
+.scale-explorer .reset-btn {
+    background: transparent;
+    color: var(--color-brass);
+    border: 2px solid var(--color-brass);
+}
+
+.scale-explorer .reset-btn:hover {
+    background: var(--color-brass);
+    color: var(--color-surface);
+}
+
+/* Voicing info */
+.scale-explorer .voicing-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+}
+
+.scale-explorer .voicing-count {
+    font-size: 14px;
+    font-weight: bold;
+    color: var(--color-ink);
+}
+
+/* Fretboard */
+.scale-explorer .fretboard {
+    display: flex;
+    flex-direction: column;
+    background: rgba(0, 0, 0, 0);
+    padding: 0px;
+    border: 1px solid var(--color-stone-light);
+}
+
+.scale-explorer .string {
+    display: flex;
+    border-bottom: 1px solid var(--color-stone-light);
+}
+
+.scale-explorer .fret {
+    width: 60px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-right: 1px solid var(--color-stone-light);
+    background: var(--color-surface);
+    transition: background-color 0.2s ease;
+    cursor: pointer;
+    position: relative;
+}
+
+.scale-explorer .fret:first-child {
+    border-left: 1px solid var(--color-stone-light);
+}
+
+.scale-explorer .fret .note {
+    color: var(--color-stone);
+    font-weight: 500;
+}
+
+/* Scale notes on fretboard */
+.scale-explorer .fret.in-scale {
+    background: var(--color-brass-glow);
+}
+
+.scale-explorer .fret.in-scale .note {
+    color: var(--color-brass);
+    font-weight: 600;
+}
+
+.scale-explorer .fret.scale-root {
+    background: rgba(184, 151, 108, 0.3);
+}
+
+.scale-explorer .fret.scale-root .note {
+    color: var(--color-ink);
+    font-weight: 700;
+}
+
+/* Voicing notes on fretboard */
+.scale-explorer .fret.in-voicing {
+    background: var(--color-brass);
+}
+
+.scale-explorer .fret.in-voicing .note {
+    color: var(--color-surface);
+    font-weight: 700;
+}
+
+.scale-explorer .fret.chord-root {
+    background: var(--color-stone);
+}
+
+.scale-explorer .fret.chord-root .note {
+    color: var(--color-surface);
+    font-weight: 700;
+}
+
+/* Hover states */
+.scale-explorer .fret:hover {
+    background: var(--color-brass-glow);
+}
+
+.scale-explorer .fret.in-scale:hover {
+    background: rgba(184, 151, 108, 0.25);
+}
+
+.scale-explorer .fret.in-voicing:hover {
+    background: var(--color-brass-soft);
+}
+
+/* Note input */
+.note-input {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--color-surface);
+    padding: 15px 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(38, 34, 32, 0.06);
+}
+
+.note-selector {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.note-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 8px;
+    border: 2px solid var(--color-stone-light);
+    background: var(--color-surface);
+    color: var(--color-ink);
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.note-btn:hover {
+    border-color: var(--color-brass);
+    background: var(--color-brass-glow);
+}
+
+.note-btn.selected {
+    background: var(--color-brass);
+    border-color: var(--color-brass);
+    color: var(--color-surface);
+}
+
+.note-btn.selected:hover {
+    background: var(--color-brass-soft);
+    border-color: var(--color-brass-soft);
+}
+
+.note-btn.root {
+    background: var(--color-stone);
+    border-color: var(--color-stone);
+    color: var(--color-surface);
+}
+
+.note-btn.root:hover {
+    background: var(--color-ink-soft);
+    border-color: var(--color-ink-soft);
+}

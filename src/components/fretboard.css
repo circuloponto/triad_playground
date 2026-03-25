@@ -1,0 +1,598 @@
+.fretboard {
+  display: flex;
+  flex-direction: column;
+  background: rgba(0, 0, 0, 0);
+  padding: 0px;
+  border: 1px solid var(--color-stone-light);
+}
+
+.string {
+  display: flex;
+  border-bottom: 1px solid var(--color-stone-light);
+}
+
+.fret {
+  width: 60px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-right: 1px solid var(--color-stone-light);
+  background: var(--color-surface);
+  transition: background-color 0.2s ease;
+  cursor: pointer;
+}
+
+.fret .note {
+  color: var(--color-stone);
+  font-weight: 500;
+}
+
+.fret.highlighted {
+  background: var(--color-brass);
+}
+
+.fret.highlighted .note {
+  color: var(--color-surface);
+  font-weight: bold;
+}
+
+.fret.selected {
+  background: var(--color-stone);
+}
+
+.fret.selected .note {
+  color: var(--color-surface);
+  font-weight: bold;
+}
+
+/* Neck Area Mode styles */
+.fretboard.neck-area-mode {
+  cursor: crosshair;
+  user-select: none;
+}
+
+.fretboard.neck-area-mode .fret {
+  cursor: crosshair;
+}
+
+.fret.in-neck-area {
+  background: var(--color-brass-glow);
+  border-color: var(--color-stone-light);
+}
+
+.fret.area-highlighted {
+  background: var(--color-brass);
+}
+
+.fret.area-highlighted .note {
+  color: var(--color-surface);
+  font-weight: bold;
+}
+
+/* Current triad notes in neck area mode - stone to stand out */
+.fretboard.neck-area-mode .fret.highlighted {
+  background: var(--color-stone) !important;
+}
+
+.fretboard.neck-area-mode .fret.highlighted .note {
+  color: var(--color-surface);
+  font-weight: bold;
+}
+
+/* Selected notes during triad selection */
+.fretboard.neck-area-mode .fret.selected {
+  background: var(--color-stone) !important;
+}
+
+.fretboard.neck-area-mode .fret.selected .note {
+  color: var(--color-surface);
+  font-weight: bold;
+}
+
+.fret.in-neck-area:not(.area-highlighted) .note {
+  color: var(--color-stone);
+}
+
+.neck-area-toast .neck-area-info {
+  margin-top: 8px;
+  font-size: 12px;
+  opacity: 0.9;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.neck-area-toast.active {
+  background: linear-gradient(135deg, var(--color-brass) 0%, var(--color-brass-soft) 100%);
+}
+
+.neck-area-toast .selection-progress {
+  margin-top: 8px;
+}
+
+/* Clickable frets in neck area selection mode */
+.fretboard.neck-area-mode .fret.area-highlighted {
+  cursor: pointer;
+}
+
+.fretboard.neck-area-mode .fret.area-highlighted:hover {
+  background: var(--color-brass-soft);
+  transform: scale(1.05);
+}
+
+.triad-info {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 16px;
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.triad-section {
+  padding: 16px;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(38, 34, 32, 0.08);
+}
+
+.triad-section:first-child {
+  background: var(--color-brass);
+  color: var(--color-surface);
+}
+
+.triad-section:last-child {
+  background: var(--color-stone);
+  color: var(--color-surface);
+}
+
+.triad-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+  opacity: 0.9;
+  font-weight: 600;
+}
+
+.triad-name {
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 6px;
+  letter-spacing: 0.5px;
+}
+
+.triad-name.next {
+  color: var(--color-surface);
+}
+
+.triad-notes {
+  font-size: 14px;
+  opacity: 0.95;
+  font-weight: 500;
+  letter-spacing: 1px;
+}
+
+.triad-notes.next {
+  color: var(--color-surface);
+}
+
+.cycle-preview {
+  margin-bottom: 16px;
+  padding: 10px 16px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-stone-light);
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(38, 34, 32, 0.04);
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.cycle-preview-title {
+  font-weight: bold;
+  font-size: 12px;
+  margin-bottom: 8px;
+  color: var(--color-stone);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  opacity: 0.95;
+}
+
+.cycle-triads {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.cycle-triad {
+  padding: 6px 10px;
+  background: var(--color-paper);
+  border: 1px solid var(--color-stone-lighter);
+  border-radius: 6px;
+  text-align: center;
+  min-width: 80px;
+  transition: all 0.2s ease;
+  box-shadow: 0 1px 3px rgba(38, 34, 32, 0.06);
+}
+
+.cycle-triad:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 2px 6px rgba(38, 34, 32, 0.1);
+}
+
+.cycle-triad.current {
+  background: var(--color-brass);
+  border-color: var(--color-brass);
+  color: var(--color-surface);
+  font-weight: bold;
+  box-shadow: 0 3px 8px rgba(184, 151, 108, 0.3);
+  transform: scale(1.05);
+}
+
+.cycle-triad.current .cycle-triad-name,
+.cycle-triad.current .cycle-triad-degrees,
+.cycle-triad.current .cycle-triad-notes {
+  color: var(--color-surface);
+}
+
+.cycle-triad-name {
+  font-size: 13px;
+  font-weight: bold;
+  color: var(--color-ink);
+  margin-bottom: 2px;
+}
+
+.cycle-triad-degrees {
+  font-size: 9px;
+  color: var(--color-stone);
+  margin-bottom: 1px;
+  font-family: 'Courier New', monospace;
+}
+
+.cycle-triad-notes {
+  font-size: 10px;
+  color: var(--color-stone);
+  font-weight: 500;
+}
+
+.selection-toast {
+  position: fixed;
+  top: 100px;
+  right: 24px;
+  z-index: 2000;
+  animation: slideInRight 0.3s ease;
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(400px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.selection-toast-content {
+  background: var(--color-surface);
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(38, 34, 32, 0.12);
+  padding: 16px 20px;
+  min-width: 280px;
+  border-left: 4px solid var(--color-brass);
+}
+
+.selection-toast-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--color-ink);
+  margin-bottom: 6px;
+  letter-spacing: 0.3px;
+}
+
+.selection-toast-message {
+  font-size: 13px;
+  color: var(--color-stone);
+  margin-bottom: 12px;
+  line-height: 1.4;
+}
+
+.selection-progress {
+  margin-top: 12px;
+}
+
+.selection-progress-bar {
+  width: 100%;
+  height: 6px;
+  background: var(--color-stone-lighter);
+  border-radius: 3px;
+  overflow: hidden;
+  margin-bottom: 6px;
+}
+
+.selection-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-brass) 0%, var(--color-stone) 100%);
+  transition: width 0.3s ease;
+  border-radius: 3px;
+}
+
+.selection-count {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-brass);
+  letter-spacing: 0.3px;
+}
+
+.fret:first-child {
+  border-left: 1px solid var(--color-stone-light);
+}
+
+/* Suggestions Mode Styles */
+.fretboard.suggestions-mode {
+  cursor: pointer;
+  user-select: none;
+}
+
+.suggestions-toast {
+  border-left-color: var(--color-stone) !important;
+}
+
+.suggestions-toast.active {
+  min-width: 320px;
+}
+
+/* Progression Mode Styles */
+.fretboard.progression-mode {
+  cursor: pointer;
+}
+
+.progression-toast {
+  border-left-color: var(--color-brass) !important;
+}
+
+.progression-toast.active {
+  min-width: 320px;
+}
+
+.progression-toast .selection-toast-title {
+  color: var(--color-brass);
+}
+
+.suggestions-info {
+  font-size: 13px;
+  color: var(--color-ink-soft);
+  margin-bottom: 12px;
+  line-height: 1.6;
+}
+
+.suggestions-info strong {
+  color: var(--color-brass);
+}
+
+.suggestions-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.suggestion-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 500;
+  background: var(--color-stone-lighter);
+}
+
+.suggestion-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.suggestion-label {
+  color: var(--color-ink);
+}
+
+.suggestion-more {
+  font-size: 11px;
+  color: var(--color-stone);
+  padding: 3px 8px;
+}
+
+/* Suggestion colors for legend and frets - gradient from brass to stone */
+.suggestion-color-0 .suggestion-dot,
+.fret.suggestion.suggestion-color-0 { background: #B8976C; } /* Brass */
+
+.suggestion-color-1 .suggestion-dot,
+.fret.suggestion.suggestion-color-1 { background: #B59A72; }
+
+.suggestion-color-2 .suggestion-dot,
+.fret.suggestion.suggestion-color-2 { background: #B19D78; }
+
+.suggestion-color-3 .suggestion-dot,
+.fret.suggestion.suggestion-color-3 { background: #ADA07E; }
+
+.suggestion-color-4 .suggestion-dot,
+.fret.suggestion.suggestion-color-4 { background: #A9A384; }
+
+.suggestion-color-5 .suggestion-dot,
+.fret.suggestion.suggestion-color-5 { background: #A5A68A; }
+
+.suggestion-color-6 .suggestion-dot,
+.fret.suggestion.suggestion-color-6 { background: #A1A990; }
+
+.suggestion-color-7 .suggestion-dot,
+.fret.suggestion.suggestion-color-7 { background: #9C9389; } /* Stone */
+
+/* Suggestion fret styling */
+.fret.suggestion {
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.fret.suggestion .note {
+  color: var(--color-surface);
+  font-weight: 700;
+  text-shadow: 0 1px 2px rgba(38, 34, 32, 0.2);
+}
+
+.fret.suggestion:hover {
+  transform: scale(1.15);
+  box-shadow: 0 4px 12px rgba(38, 34, 32, 0.15);
+  z-index: 10;
+}
+
+/* Current position in suggestions mode - distinct from suggestions */
+.fretboard.suggestions-mode .fret.highlighted {
+  background: var(--color-ink);
+  box-shadow: 0 0 0 2px var(--color-brass), 0 2px 8px rgba(38, 34, 32, 0.3);
+  z-index: 5;
+}
+
+.fretboard.suggestions-mode .fret.highlighted .note {
+  color: var(--color-surface);
+  font-weight: 700;
+}
+
+/* Hover Mode - triad preview on hover */
+.fretboard.hover-mode {
+  cursor: pointer;
+  user-select: none;
+}
+
+.fret.hover-preview {
+  outline: 2.5px solid var(--color-ink);
+  outline-offset: -2.5px;
+  transform: scale(1.08);
+  z-index: 15;
+  transition: outline-color 0.2s ease, transform 0.2s ease, outline-width 0.2s ease;
+}
+
+.fret.hover-preview .note {
+  color: var(--color-surface);
+  font-weight: 700;
+  text-shadow: 0 1px 3px rgba(38, 34, 32, 0.4);
+}
+
+/* Current position in hover mode - same as suggestions mode */
+.fretboard.hover-mode .fret.highlighted {
+  background: var(--color-ink);
+  box-shadow: 0 0 0 2px var(--color-brass), 0 2px 8px rgba(38, 34, 32, 0.3);
+  z-index: 5;
+}
+
+.fretboard.hover-mode .fret.highlighted .note {
+  color: var(--color-surface);
+  font-weight: 700;
+}
+
+/* Carousel Mode */
+.fretboard.carousel-mode {
+  cursor: pointer;
+  user-select: none;
+  touch-action: pan-y;
+}
+
+.fretboard.carousel-mode .fret.highlighted {
+  background: var(--color-ink);
+  box-shadow: 0 0 0 2px var(--color-brass), 0 2px 8px rgba(38, 34, 32, 0.3);
+  z-index: 5;
+}
+
+.fretboard.carousel-mode .fret.highlighted .note {
+  color: var(--color-surface);
+  font-weight: 700;
+}
+
+/* Carousel preview uses hover-preview class for the brass outline */
+.fretboard.carousel-mode .fret.hover-preview {
+  background: var(--color-brass);
+  outline: 2.5px solid var(--color-ink);
+  outline-offset: -2.5px;
+  transform: scale(1.08);
+  z-index: 15;
+  transition: all 0.25s ease;
+}
+
+.fretboard.carousel-mode .fret.hover-preview .note {
+  color: var(--color-surface);
+  font-weight: 700;
+}
+
+/* Carousel browse arrows in toast */
+.carousel-browse {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin: 12px 0 4px;
+}
+
+.carousel-browse-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--color-stone-light);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-size: 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+}
+
+.carousel-browse-btn:hover {
+  background: var(--color-brass-glow);
+  border-color: var(--color-brass);
+}
+
+.carousel-counter {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-ink);
+  min-width: 70px;
+  text-align: center;
+}
+
+.play-all-btn {
+  margin-top: 12px;
+  padding: 8px 20px;
+  border: 1px solid var(--color-brass);
+  border-radius: 6px;
+  background: var(--color-brass);
+  color: var(--color-surface);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  width: 100%;
+}
+
+.play-all-btn:hover:not(:disabled) {
+  opacity: 0.85;
+  transform: translateY(-1px);
+  box-shadow: 0 3px 6px rgba(184, 151, 108, 0.25);
+}
+
+.play-all-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.play-all-btn.playing {
+  background: var(--color-stone);
+  border-color: var(--color-stone);
+}

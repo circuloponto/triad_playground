@@ -1,0 +1,236 @@
+.fretboard-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 20px;
+}
+
+/* App Header */
+.fretboard-container .app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  max-width: 1100px;
+  margin-bottom: 10px;
+}
+
+.fretboard-container .app-title {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--color-ink);
+  margin: 0;
+}
+
+.fretboard-container .nav-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.fretboard-container .explore-btn {
+  background: var(--color-brass);
+  color: var(--color-surface);
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 8px rgba(184, 151, 108, 0.3);
+}
+
+.fretboard-container .explore-btn:hover {
+  background: var(--color-brass-soft);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(184, 151, 108, 0.4);
+}
+
+.fretboard-container .chord-display {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  text-align: center;
+  background: var(--color-surface);
+  padding: 15px 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(38, 34, 32, 0.08);
+  border-bottom: 4px solid var(--color-brass);
+  min-width: 300px;
+}
+
+.fretboard-container .chord-info h2 {
+  margin: 0;
+  font-size: 32px;
+  color: var(--color-ink);
+}
+
+.fretboard-container .chord-info p {
+  margin: 5px 0 0 0;
+  color: var(--color-brass);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.fretboard-container .voicing-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  justify-content: center;
+}
+
+.fretboard-container .nav-btn {
+  background: var(--color-brass);
+  color: var(--color-surface);
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  transition: all 0.2s ease;
+}
+
+.fretboard-container .nav-btn:hover {
+  background: var(--color-brass-soft);
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(184, 151, 108, 0.4);
+}
+
+.fretboard-container .nav-btn:active {
+  transform: translateY(0);
+}
+
+.fretboard-container .reset-btn {
+  background: transparent;
+  color: var(--color-brass);
+  border: 2px solid var(--color-brass);
+}
+
+.fretboard-container .reset-btn:hover {
+  background: var(--color-brass);
+  color: var(--color-surface);
+}
+
+.fretboard-container .voicing-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 8px 0;
+}
+
+.fretboard-container .voicing-count {
+  font-size: 14px;
+  font-weight: bold;
+  color: var(--color-ink);
+}
+
+.fretboard-container .voicing-type {
+  font-size: 12px;
+  color: var(--color-brass);
+  font-weight: 600;
+}
+
+.fretboard-container .voicing-stringset {
+  font-size: 11px;
+  color: var(--color-stone);
+  font-family: 'Courier New', monospace;
+}
+
+.fretboard-container .fretboard {
+  display: flex;
+  flex-direction: column;
+  background: rgba(0, 0, 0, 0);
+  padding: 0px;
+  border: 1px solid var(--color-stone-light);
+}
+
+.fretboard-container .string {
+  display: flex;
+  border-bottom: 1px solid var(--color-stone-light);
+}
+
+.fretboard-container .fret {
+  width: 60px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-right: 1px solid var(--color-stone-light);
+  background: var(--color-surface);
+  transition: background-color 0.2s ease;
+  cursor: pointer;
+  position: relative;
+}
+
+.fretboard-container .fret:first-child {
+  border-left: 1px solid var(--color-stone-light);
+}
+
+.fretboard-container .fret .note {
+  color: var(--color-stone);
+  font-weight: 500;
+}
+
+.fretboard-container .fret .interval {
+  font-size: 10px;
+  color: var(--color-brass);
+  position: absolute;
+  bottom: 4px;
+  right: 4px;
+  font-weight: bold;
+}
+
+.fretboard-container .fret.highlighted {
+  background: var(--color-brass);
+}
+
+.fretboard-container .fret.highlighted .note {
+  color: var(--color-surface);
+  font-weight: bold;
+}
+
+.fretboard-container .fret.selected {
+  background: var(--color-stone);
+}
+
+.fretboard-container .fret.selected .note {
+  color: var(--color-surface);
+  font-weight: bold;
+}
+
+.fretboard-container .fret.suggested {
+  background-color: var(--color-brass);
+}
+
+.fretboard-container .fret.suggested .note {
+  color: var(--color-surface);
+  opacity: 0.9;
+  font-weight: bold;
+}
+
+/* When a note is both selected AND suggested, show suggested style */
+.fretboard-container .fret.selected.suggested {
+  background-color: var(--color-brass);
+}
+
+.fretboard-container .fret.selected.suggested .note {
+  color: var(--color-surface);
+  font-weight: bold;
+}
+
+.fretboard-container .fret:hover {
+  background: var(--color-brass-glow);
+}
+
+.fretboard-container .fret.selected:hover,
+.fretboard-container .fret.suggested:hover {
+  background: var(--color-brass-soft);
+}

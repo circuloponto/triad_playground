@@ -1,0 +1,414 @@
+/* Interval Trainer - Premium Palette */
+.interval-trainer {
+    font-family: 'Space Mono', 'Courier New', monospace;
+    background: var(--color-paper);
+    min-height: 100vh;
+    padding: 20px;
+    color: var(--color-ink);
+}
+
+/* Header */
+.interval-trainer .trainer-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 3px solid var(--color-brass);
+}
+
+.interval-trainer .trainer-header h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--color-ink);
+    margin: 0;
+}
+
+.interval-trainer .back-btn {
+    background: transparent;
+    border: 2px solid var(--color-brass);
+    color: var(--color-brass);
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 14px;
+    transition: all 0.2s ease;
+}
+
+.interval-trainer .back-btn:hover {
+    background: var(--color-brass);
+    color: var(--color-surface);
+}
+
+/* Controls */
+.interval-trainer .trainer-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    align-items: center;
+    margin-bottom: 20px;
+    padding: 15px 25px;
+    background: var(--color-surface);
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(38, 34, 32, 0.06);
+}
+
+.interval-trainer .control-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.interval-trainer .control-group label {
+    font-size: 14px;
+    color: var(--color-stone);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+}
+
+.interval-trainer .button-group {
+    display: flex;
+    gap: 5px;
+}
+
+.interval-trainer .button-group button {
+    background: var(--color-stone-lighter);
+    border: 2px solid var(--color-stone-light);
+    color: var(--color-ink-soft);
+    padding: 8px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 13px;
+    transition: all 0.2s ease;
+}
+
+.interval-trainer .button-group button:hover {
+    background: var(--color-brass-glow);
+    border-color: var(--color-brass);
+    color: var(--color-brass);
+}
+
+.interval-trainer .button-group button.active {
+    background: var(--color-brass);
+    border-color: var(--color-brass);
+    color: var(--color-surface);
+}
+
+.interval-trainer .new-puzzle-btn {
+    background: var(--color-brass);
+    border: none;
+    color: var(--color-surface);
+    padding: 10px 24px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 15px rgba(184, 151, 108, 0.3);
+}
+
+.interval-trainer .new-puzzle-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(184, 151, 108, 0.4);
+    background: var(--color-brass-soft);
+}
+
+/* Score Display */
+.interval-trainer .score-display {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 20px;
+    justify-content: center;
+}
+
+.interval-trainer .score-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 12px 25px;
+    background: var(--color-surface);
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(38, 34, 32, 0.06);
+    min-width: 90px;
+}
+
+.interval-trainer .score-label {
+    font-size: 11px;
+    color: var(--color-stone);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+}
+
+.interval-trainer .score-value {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--color-brass);
+}
+
+/* Game Complete Message */
+.interval-trainer .game-complete {
+    text-align: center;
+    padding: 15px 25px;
+    margin-bottom: 20px;
+    background: var(--color-brass-glow);
+    border: 2px solid var(--color-brass);
+    border-radius: 10px;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--color-brass);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(184, 151, 108, 0.4); }
+    50% { box-shadow: 0 0 0 10px rgba(184, 151, 108, 0); }
+}
+
+/* Puzzle Grid */
+.interval-trainer .puzzle-grid {
+    display: grid;
+    gap: 10px;
+    max-width: 700px;
+    margin: 0 auto 30px;
+    aspect-ratio: 1;
+}
+
+.interval-trainer .puzzle-cell {
+    background: var(--color-surface);
+    border: 2px solid var(--color-stone-light);
+    border-radius: 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    transition: all 0.2s ease;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(38, 34, 32, 0.04);
+}
+
+.interval-trainer .puzzle-cell:hover:not(.correct):not(.incorrect) {
+    border-color: var(--color-brass);
+    transform: scale(1.02);
+    box-shadow: 0 4px 20px rgba(184, 151, 108, 0.2);
+}
+
+.interval-trainer .puzzle-cell.selected {
+    border-color: var(--color-brass);
+    border-width: 3px;
+    box-shadow: 0 0 20px rgba(184, 151, 108, 0.4);
+    animation: selectedPulse 1s infinite;
+}
+
+@keyframes selectedPulse {
+    0%, 100% { box-shadow: 0 0 10px rgba(184, 151, 108, 0.4); }
+    50% { box-shadow: 0 0 25px rgba(184, 151, 108, 0.6); }
+}
+
+.interval-trainer .puzzle-cell.correct {
+    background: var(--color-brass);
+    border-color: var(--color-brass);
+    cursor: default;
+}
+
+.interval-trainer .puzzle-cell.incorrect {
+    background: #d64545;
+    border-color: #d64545;
+    cursor: default;
+}
+
+.interval-trainer .puzzle-cell.hard .cell-question {
+    color: var(--color-stone);
+}
+
+/* Cell Content */
+.interval-trainer .cell-question {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.interval-trainer .question-text {
+    font-size: 13px;
+    line-height: 1.3;
+    color: var(--color-ink-soft);
+}
+
+.interval-trainer .difficulty-badge {
+    font-size: 10px;
+    color: var(--color-stone);
+}
+
+.interval-trainer .cell-revealed {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.interval-trainer .cell-answer {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--color-surface);
+}
+
+.interval-trainer .cell-user-answer {
+    font-size: 10px;
+    opacity: 0.9;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/* Answer Panel */
+.interval-trainer .answer-panel {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--color-surface);
+    border-top: 3px solid var(--color-brass);
+    padding: 20px;
+    box-shadow: 0 -10px 30px rgba(38, 34, 32, 0.08);
+    z-index: 100;
+    animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+    from { transform: translateY(100%); }
+    to { transform: translateY(0); }
+}
+
+.interval-trainer .answer-prompt {
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.interval-trainer .prompt-question {
+    display: block;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--color-ink);
+    margin-bottom: 5px;
+}
+
+.interval-trainer .prompt-instruction {
+    font-size: 12px;
+    color: var(--color-stone);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.interval-trainer .note-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.interval-trainer .note-btn {
+    width: 55px;
+    height: 55px;
+    background: var(--color-surface);
+    border: 2px solid var(--color-stone-light);
+    border-radius: 8px;
+    color: var(--color-ink-soft);
+    font-size: 16px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.interval-trainer .note-btn:hover {
+    background: var(--color-brass);
+    border-color: var(--color-brass);
+    color: var(--color-surface);
+    transform: scale(1.1);
+    box-shadow: 0 4px 15px rgba(184, 151, 108, 0.4);
+}
+
+.interval-trainer .note-btn:active {
+    transform: scale(0.95);
+}
+
+/* Help Section */
+.interval-trainer .trainer-help {
+    max-width: 700px;
+    margin: 40px auto 20px;
+    padding: 20px;
+    background: var(--color-surface);
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(38, 34, 32, 0.06);
+    border-top: 3px solid var(--color-brass);
+}
+
+.interval-trainer .trainer-help h3 {
+    font-size: 14px;
+    color: var(--color-brass);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin: 0 0 10px 0;
+}
+
+.interval-trainer .trainer-help ul {
+    margin: 0 0 20px 0;
+    padding-left: 20px;
+    color: var(--color-ink-soft);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.interval-trainer .trainer-help li::marker {
+    color: var(--color-brass);
+}
+
+.interval-trainer .interval-reference {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.interval-trainer .interval-reference span {
+    padding: 4px 10px;
+    background: var(--color-brass-glow);
+    border: 1px solid var(--color-brass);
+    border-radius: 6px;
+    font-size: 12px;
+    color: var(--color-brass);
+    font-weight: 500;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .interval-trainer .puzzle-grid {
+        gap: 6px;
+    }
+    
+    .interval-trainer .question-text {
+        font-size: 11px;
+    }
+    
+    .interval-trainer .cell-answer {
+        font-size: 18px;
+    }
+    
+    .interval-trainer .note-btn {
+        width: 45px;
+        height: 45px;
+        font-size: 14px;
+    }
+    
+    .interval-trainer .trainer-controls {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
